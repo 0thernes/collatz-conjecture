@@ -10,9 +10,11 @@
 
 Author: Alexander S. Donahue ([@0thernes](https://github.com/0thernes), ORCID 0009-0006-8168-9648), independent researcher.
 Part of a family of single-problem repos; the umbrella catalogs are
-[`unsolved-mathematics`](https://github.com/0thernes/unsolved-mathematics) (white paper, atlas dossier for Collatz:
-`problems/collatz-conjecture/`, `docs/WHITEPAPER-COLLATZ-MULTI-MODEL-CASE-STUDY-2026-07-01.md`) and
+[`unsolved-mathematics`](https://github.com/0thernes/unsolved-mathematics) (atlas dossier for Collatz:
+[`problems/collatz-conjecture/`](https://github.com/0thernes/unsolved-mathematics/tree/main/problems/collatz-conjecture)) and
 [`unsolved-problems-mega-atlas`](https://github.com/0thernes/unsolved-problems-mega-atlas). Those are archives; working code lives here.
+
+**White papers (in the atlas):** [AMS-LaTeX atlas white paper (PDF)](https://github.com/0thernes/unsolved-mathematics/blob/main/paper/Donahue_2026_unsolved_mathematics_atlas.pdf) ([LaTeX source](https://github.com/0thernes/unsolved-mathematics/blob/main/paper/Donahue_2026_unsolved_mathematics_atlas.tex)) · [Collatz multi-model case-study white paper](https://github.com/0thernes/unsolved-mathematics/blob/main/docs/WHITEPAPER-COLLATZ-MULTI-MODEL-CASE-STUDY-2026-07-01.md).
 
 ## What is proved (verified core `lean/`, Lean 4.35.0, zero Mathlib, no `native_decide`)
 

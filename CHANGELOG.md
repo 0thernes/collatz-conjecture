@@ -20,3 +20,6 @@ The Collatz Conjecture remains OPEN. No nontrivial cycle is excluded in general,
 
 ### Addendum (2026-12-08)
 - `lake env leanchecker-paranoid --fresh Solution` was run on the authoring box and exited with code 0 (no output). `lake check --paranoid` / `lake comparator` remain not run (no bwrap).
+
+### Added (2026-12-08)
+- README: explicit links to the atlas White Papers ([AMS-LaTeX atlas white paper PDF](https://github.com/0thernes/unsolved-mathematics/blob/main/paper/Donahue_2026_unsolved_mathematics_atlas.pdf) and [Collatz multi-model case-study white paper](https://github.com/0thernes/unsolved-mathematics/blob/main/docs/WHITEPAPER-COLLATZ-MULTI-MODEL-CASE-STUDY-2026-07-01.md)).
