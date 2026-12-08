@@ -2,6 +2,21 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). History is also recorded in GitHub Issues.
 
+## [0.2.0] — 2026-12-08
+
+### Added (full Collatz working-code move from the atlas)
+- Ported the remaining atlas Collatz Lean modules into `lean/CollatzLean/` under the `CollatzLean` namespace (from `FormalAtlas`):
+  - `Collatz.lean` §IX (base-3 / Steiner theorems from atlas v0.11.0 Operation Chimera, `3f9c81a`);
+  - `CollatzFrontierChain.lean` (20 theorems from atlas v0.12.0 Operation Ouroboros, `b461458`);
+  - the Defs they need (`base3*`, `TShift`/`TMul`, Syracuse, brackets, 2-circuit words).
+- Merged their Challenge/Solution/NonVacuity/Adversarial/VerifyAxioms/comparator entries with the existing continued-fraction results. Headline theorems: 49 → **74**; audited declarations: 83 → **125** (74 + 21 + 23 + 7).
+- Copied the atlas dossier `problems/collatz-conjecture/` (492 files) to `dossier/` (experiments, native C/C++/Rust/Zig/asm engines, papers, status) with provenance and link rewrites.
+- Ported atlas Collatz oracles / dossier regressions / native parity tests to `tests/`; CI workflow (informational) for Lean + pytest + native engines; `scripts/check_forbidden_tokens.py`.
+- Docs: `docs/benchmarks.md`, `docs/COLLATZ-TOOLSTACK-AND-CATALYTIC-AUDIT.md`.
+
+### Provenance
+Source atlas commits: `8380c1d` (CollatzCycleBounds), `3f9c81a` (v0.11.0 Chimera), `b461458` (v0.12.0 Ouroboros), tip `d87bfa0` at the time of the move. The Collatz Conjecture remains OPEN.
+
 ## [0.1.0] — 2026-12-08
 
 ### Added

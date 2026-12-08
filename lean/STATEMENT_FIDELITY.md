@@ -1,7 +1,7 @@
 <!-- SPDX-License-Identifier: CC-BY-4.0 -->
 # STATEMENT_FIDELITY — what each headline theorem says
 
-Every entry is the exact Lean statement from `lean/Challenge.lean` (`:= sorry` there is the comparator
+Every entry (74 headline theorems) is the exact Lean statement from `lean/Challenge.lean` (`:= sorry` there is the comparator
 statement-only pattern; the proofs are in `lean/Solution.lean` via `lean/CollatzLean/*.lean`).
 `T` is the shortcut map `T x = x/2` (even) or `(3x+1)/2` (odd) on `Int`; `iter T d x` is `T^d x`;
 `oddCount T d x` counts odd steps among the first `d`; `TMinus` is the `3n−1` sibling map.
@@ -54,12 +54,37 @@ statement-only pattern; the proofs are in `lean/Solution.lean` via `lean/Collatz
 | 41 | `thm_collatz_nontrivial_cycle_odd_steps_ge_971` | unconditional |
 | 42 | `thm_collatz_nontrivial_cycle_elements_gt_of_verified` | conditional (`hver`) |
 | 43 | `thm_collatz_cycle_sandwich_of_verified` | conditional (`hver`) |
-| 44 | `thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf` | unconditional |
-| 45 | `thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina` | conditional (`hver`) |
-| 46 | `thm_collatz_nontrivial_cycle_bound_of_verified_2pow40` | conditional (`hver`) |
-| 47 | `thm_collatz_nontrivial_cycle_bound_of_verified_2pow60` | conditional (`hver`) |
-| 48 | `thm_cf_window_71` | unconditional |
-| 49 | `thm_cf_best_upper_approx` | unconditional |
+| 44 | `thm_collatz_base3_halving_carry_law` | unconditional |
+| 45 | `thm_collatz_base3_telescoping_law` | unconditional |
+| 46 | `thm_collatz_cycle_base3_conservation` | unconditional |
+| 47 | `thm_collatz_minus_cycle_base3_conservation` | unconditional |
+| 48 | `thm_collatz_steiner_one_circuit_lock` | unconditional |
+| 49 | `thm_collatz_tshift_negation_conjugacy` | unconditional |
+| 50 | `thm_collatz_tshift_scaling_homomorphism` | unconditional |
+| 51 | `thm_collatz_modular_mirror_barrier` | unconditional |
+| 52 | `thm_collatz_quotient_walk_mirror_barrier` | unconditional |
+| 53 | `thm_collatz_bernoulli_nat_bounds` | unconditional |
+| 54 | `thm_collatz_unimodular_convergent_elimination` | unconditional |
+| 55 | `thm_collatz_bracket_convergent_tower_k24` | unconditional |
+| 56 | `thm_collatz_eliahou_1993_conditional_bound` | conditional (`hver`) |
+| 57 | `thm_collatz_barina_2pow71_cycle_bound` | conditional (`hver`) |
+| 58 | `thm_collatz_barina_2pow71_sandwich_sharpness_barrier` | unconditional |
+| 59 | `thm_collatz_future_2pow72_phase_transition` | conditional (`hver`) |
+| 60 | `thm_collatz_unconditional_one_circuit_ge_890B` | unconditional |
+| 61 | `thm_collatz_two_circuit_diophantine_equation` | unconditional |
+| 62 | `thm_collatz_two_circuit_symmetric_collapse` | unconditional |
+| 63 | `thm_collatz_syracuse_preserves_odd_pos` | unconditional |
+| 64 | `thm_collatz_syracuse_exact_shortcut_conjugacy` | unconditional |
+| 65 | `thm_collatz_syracuse_k_step_cocycle_law` | unconditional |
+| 66 | `thm_collatz_tshift_div3_collapse_obstruction` | unconditional |
+| 67 | `thm_collatz_qmul_universal_q_adic_exclusion` | unconditional |
+| 68 | `thm_collatz_generalized_chiral_countermodel_atlas` | unconditional |
+| 69 | `thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf` | unconditional |
+| 70 | `thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina` | conditional (`hver`) |
+| 71 | `thm_collatz_nontrivial_cycle_bound_of_verified_2pow40` | conditional (`hver`) |
+| 72 | `thm_collatz_nontrivial_cycle_bound_of_verified_2pow60` | conditional (`hver`) |
+| 73 | `thm_cf_window_71` | unconditional |
+| 74 | `thm_cf_best_upper_approx` | unconditional |
 
 ## Statements
 
@@ -420,7 +445,254 @@ theorem thm_collatz_cycle_sandwich_of_verified (B : Int) (hB : 0 ≤ B)
     (2 : Int) ^ d * (B + 1) ^ (oddCount T d x) ≤ (3 * B + 4) ^ (oddCount T d x)
 ```
 
-### 44. `thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf`
+### 44. `thm_collatz_base3_halving_carry_law`
+
+```lean
+theorem thm_collatz_base3_halving_carry_law (m : Nat) :
+    2 * base3DigitSum (m / 2) + m % 2 = base3DigitSum m + 2 * base3OddPrefixes m
+```
+
+### 45. `thm_collatz_base3_telescoping_law`
+
+```lean
+theorem thm_collatz_base3_telescoping_law (d : Nat) (x : Int) (hx : 0 ≤ x) :
+    orbitSumNat base3DigitSum T d x + 2 * base3DigitSum (iter T d x).toNat =
+      2 * base3DigitSum x.toNat + 3 * oddCount T d x +
+        2 * orbitSumNat base3OddPrefixes T d x
+```
+
+### 46. `thm_collatz_cycle_base3_conservation`
+
+```lean
+theorem thm_collatz_cycle_base3_conservation (d : Nat) (x : Int)
+    (hx : 0 ≤ x) (hcyc : iter T d x = x) :
+    orbitSumNat base3DigitSum T d x =
+      3 * oddCount T d x + 2 * orbitSumNat base3OddPrefixes T d x
+```
+
+### 47. `thm_collatz_minus_cycle_base3_conservation`
+
+```lean
+theorem thm_collatz_minus_cycle_base3_conservation (d : Nat) (x : Int)
+    (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter TMinus d x = x) :
+    orbitSumNat base3DigitSum TMinus d x =
+      oddCount TMinus d x + 2 * orbitSumNat base3OddPrefixes TMinus d x
+```
+
+### 48. `thm_collatz_steiner_one_circuit_lock`
+
+```lean
+theorem thm_collatz_steiner_one_circuit_lock (o d : Nat) (x : Int)
+    (ho : 1 ≤ o) (hod : o ≤ d) (hx : 0 < x)
+    (hodd : ∀ i : Nat, i < o → iter T i x % 2 ≠ 0)
+    (heven : ∀ i : Nat, o ≤ i → i < d → iter T i x % 2 = 0)
+    (hcyc : iter T d x = x) :
+    (x + 1) % ((2 : Int) ^ o) = 0 ∧
+    x * ((2 : Int) ^ d - (3 : Int) ^ o) = (3 : Int) ^ o - (2 : Int) ^ o ∧
+    (2 : Int) ^ d - (3 : Int) ^ o ≤ (2 : Int) ^ (d - o) - 1 ∧
+    (x = 1 ↔ o = 1 ∧ d = 2)
+```
+
+### 49. `thm_collatz_tshift_negation_conjugacy`
+
+```lean
+theorem thm_collatz_tshift_negation_conjugacy (c : Int) (hc : c % 2 ≠ 0) (d : Nat) (x : Int) :
+    iter (TShift (-c)) d (-x) = -(iter (TShift c) d x) ∧
+    parityWord (TShift (-c)) d (-x) = parityWord (TShift c) d x
+```
+
+### 50. `thm_collatz_tshift_scaling_homomorphism`
+
+```lean
+theorem thm_collatz_tshift_scaling_homomorphism (k c : Int) (hk : k % 2 ≠ 0) (hc : c % 2 ≠ 0)
+    (d : Nat) (x : Int) :
+    iter (TShift (k * c)) d (k * x) = k * iter (TShift c) d x ∧
+    parityWord (TShift (k * c)) d (k * x) = parityWord (TShift c) d x
+```
+
+### 51. `thm_collatz_modular_mirror_barrier`
+
+```lean
+theorem thm_collatz_modular_mirror_barrier (c M : Int) (hc : c % 2 ≠ 0) (hM : 1 ≤ M)
+    (b : Bool) (u v : Int) (hu0 : 0 ≤ u) (huM : u < M) (hv0 : 0 ≤ v) (hvM : v < M) :
+    mirrorMod M (mirrorMod M u) = u ∧
+    (QuotEdge c M b u v ↔ QuotEdge (-c) M b (mirrorMod M u) (mirrorMod M v)) ∧
+    (M % 3 = 0 → (u % 3 = 0 ↔ mirrorMod M u % 3 = 0))
+```
+
+### 52. `thm_collatz_quotient_walk_mirror_barrier`
+
+```lean
+theorem thm_collatz_quotient_walk_mirror_barrier (c M : Int) (hc : c % 2 ≠ 0) (hM : 1 ≤ M)
+    (w : List Bool) (u v : Int) (hu0 : 0 ≤ u) (huM : u < M) (hv0 : 0 ≤ v) (hvM : v < M) :
+    QuotWalk c M w u v ↔ QuotWalk (-c) M w (mirrorMod M u) (mirrorMod M v)
+```
+
+### 53. `thm_collatz_bernoulli_nat_bounds`
+
+```lean
+theorem thm_collatz_bernoulli_nat_bounds (M n : Nat) (hM : 1 ≤ M) :
+    (n ≤ M → (M + 1 - n) * (M + 1) ^ n ≤ (M + 1) * M ^ n) ∧
+    (M + n) * M ^ n ≤ M * (M + 1) ^ n
+```
+
+### 54. `thm_collatz_unimodular_convergent_elimination`
+
+```lean
+theorem thm_collatz_unimodular_convergent_elimination
+    (pu qu pl ql ps qs L : Nat) (hqu : 1 ≤ qu) (hql : 1 ≤ ql) (hL : 1 ≤ L)
+    (hdet : pu * ql = pl * qu + 1)
+    (hlow : 2 ^ pl < 3 ^ ql)
+    (hquL : qu ≤ 3 * L)
+    (hgap : (3 * L + 1) * 3 ^ qu < (3 * L + 1 - qu) * 2 ^ pu)
+    (hps : pl + pu = ps + 1)
+    (hqs : ql + qu = qs)
+    (hsumlow : 2 ^ ps < 3 ^ qs)
+    (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
+    (hodd : ∀ i, i < d → parityBit (iter T i x) = true → (L : Int) ≤ iter T i x) :
+    ql + qu ≤ oddCount T d x ∧ pl + pu ≤ d
+```
+
+### 55. `thm_collatz_bracket_convergent_tower_k24`
+
+```lean
+theorem thm_collatz_bracket_convergent_tower_k24 :
+    (3 ^ 306 < 2 ^ 485 ∧ 2 ^ 1054 < 3 ^ 665 ∧ 3 ^ 971 < 2 ^ 1539 ∧ 2 ^ 1538 < 3 ^ 971) ∧
+    (3 ^ 190537 < 2 ^ 301994 ∧ 2 ^ 16785921 < 3 ^ 10590737 ∧
+      3 ^ 10781274 < 2 ^ 17087915 ∧ 2 ^ 17087914 < 3 ^ 10781274) ∧
+    (3 ^ 6586818670 < 2 ^ 10439860591 ∧ 2 ^ 103768467013 < 3 ^ 65470613321 ∧
+      3 ^ 72057431991 < 2 ^ 114208327604 ∧ 2 ^ 114208327603 < 3 ^ 72057431991) ∧
+    (3 ^ 137528045312 < 2 ^ 217976794617 ∧ 2 ^ 1193652440098 < 3 ^ 753110839881 ∧
+      3 ^ 890638885193 < 2 ^ 1411629234715 ∧ 2 ^ 1411629234714 < 3 ^ 890638885193)
+```
+
+### 56. `thm_collatz_eliahou_1993_conditional_bound`
+
+```lean
+theorem thm_collatz_eliahou_1993_conditional_bound
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ (2 : Int) ^ 40 → ∃ k : Nat, iter T k n = 1)
+    (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
+    (h1 : x ≠ 1) (h2 : x ≠ 2) :
+    10781274 ≤ oddCount T d x ∧ 17087915 ≤ d ∧ 27869189 ≤ d + oddCount T d x
+```
+
+### 57. `thm_collatz_barina_2pow71_cycle_bound`
+
+```lean
+theorem thm_collatz_barina_2pow71_cycle_bound
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ (2 : Int) ^ 71 → ∃ k : Nat, iter T k n = 1)
+    (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
+    (h1 : x ≠ 1) (h2 : x ≠ 2) :
+    72057431991 ≤ oddCount T d x ∧ 114208327604 ≤ d ∧ 186265759595 ≤ d + oddCount T d x
+```
+
+### 58. `thm_collatz_barina_2pow71_sandwich_sharpness_barrier`
+
+```lean
+theorem thm_collatz_barina_2pow71_sandwich_sharpness_barrier :
+    3 ^ 72057431991 < 2 ^ 114208327604 ∧
+    2 ^ 114208327604 * (2 ^ 71 + 1) ^ 72057431991 < (3 * 2 ^ 71 + 4) ^ 72057431991
+```
+
+### 59. `thm_collatz_future_2pow72_phase_transition`
+
+```lean
+theorem thm_collatz_future_2pow72_phase_transition
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ (2 : Int) ^ 72 → ∃ k : Nat, iter T k n = 1)
+    (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
+    (h1 : x ≠ 1) (h2 : x ≠ 2) :
+    137528045312 ≤ oddCount T d x ∧ 217976794617 ≤ d ∧ 355504839929 ≤ d + oddCount T d x
+```
+
+### 60. `thm_collatz_unconditional_one_circuit_ge_890B`
+
+```lean
+theorem thm_collatz_unconditional_one_circuit_ge_890B (o d : Nat) (x : Int)
+    (ho : 1 ≤ o) (hod : o < d) (hx : 0 < x) (hne1 : x ≠ 1)
+    (hcyc : iter T d x = x)
+    (hword : parityWord T d x = List.replicate o true ++ List.replicate (d - o) false) :
+    890638885193 ≤ o ∧ 1411629234715 ≤ d ∧ 2302268119908 ≤ d + o
+```
+
+### 61. `thm_collatz_two_circuit_diophantine_equation`
+
+```lean
+theorem thm_collatz_two_circuit_diophantine_equation (o1 e1 o2 e2 : Nat) (x : Int)
+    (hcyc : iter T (o1 + e1 + o2 + e2) x = x)
+    (hword : parityWord T (o1 + e1 + o2 + e2) x = twoCircuitWord o1 e1 o2 e2) :
+    ((2 : Int) ^ (o1 + e1 + o2 + e2) - (3 : Int) ^ (o1 + o2)) * x =
+      (3 : Int) ^ o2 * ((3 : Int) ^ o1 - (2 : Int) ^ o1) +
+      (2 : Int) ^ (o1 + e1) * ((3 : Int) ^ o2 - (2 : Int) ^ o2) ∧
+    (x + 1) % ((2 : Int) ^ o1) = 0 ∧
+    (iter T (o1 + e1) x + 1) % ((2 : Int) ^ o2) = 0
+```
+
+### 62. `thm_collatz_two_circuit_symmetric_collapse`
+
+```lean
+theorem thm_collatz_two_circuit_symmetric_collapse (m e : Nat) (x : Int)
+    (hcyc : iter T (m + e + m + e) x = x)
+    (hword : parityWord T (m + e + m + e) x = twoCircuitWord m e m e) :
+    ((2 : Int) ^ (m + e) - (3 : Int) ^ m) * x = (3 : Int) ^ m - (2 : Int) ^ m ∧
+    iter T (m + e) x = x
+```
+
+### 63. `thm_collatz_syracuse_preserves_odd_pos`
+
+```lean
+theorem thm_collatz_syracuse_preserves_odd_pos (x : Nat) (hx : 1 ≤ x) (hodd : x % 2 = 1) :
+    1 ≤ v2Nat (3 * x + 1) ∧
+    1 ≤ syracuseStep x ∧
+    syracuseStep x % 2 = 1 ∧
+    2 ^ (v2Nat (3 * x + 1)) * syracuseStep x = 3 * x + 1
+```
+
+### 64. `thm_collatz_syracuse_exact_shortcut_conjugacy`
+
+```lean
+theorem thm_collatz_syracuse_exact_shortcut_conjugacy (x : Nat) (hx : 1 ≤ x) (hodd : x % 2 = 1) :
+    iter T (v2Nat (3 * x + 1)) (x : Int) = (syracuseStep x : Int) ∧
+    oddCount T (v2Nat (3 * x + 1)) (x : Int) = 1
+```
+
+### 65. `thm_collatz_syracuse_k_step_cocycle_law`
+
+```lean
+theorem thm_collatz_syracuse_k_step_cocycle_law (k x : Nat) (hx : 1 ≤ x) (hodd : x % 2 = 1) :
+    iter T (syracuseCocycle k x) (x : Int) = (syracuseIter k x : Int) ∧
+    oddCount T (syracuseCocycle k x) (x : Int) = k
+```
+
+### 66. `thm_collatz_tshift_div3_collapse_obstruction`
+
+```lean
+theorem thm_collatz_tshift_div3_collapse_obstruction (c : Int) (hc : c % 2 ≠ 0) (hc3 : c % 3 = 0)
+    (d : Nat) (x : Int) (hcyc : iter (TShift c) d x = x) (ho : 1 ≤ oddCount (TShift c) d x) :
+    (∀ i : Nat, iter (TShift c) i x % 3 = 0) ∧
+    iter (TShift (c / 3)) d (x / 3) = x / 3
+```
+
+### 67. `thm_collatz_qmul_universal_q_adic_exclusion`
+
+```lean
+theorem thm_collatz_qmul_universal_q_adic_exclusion (q : Int) (hq3 : 3 ≤ q) (hq : q % 2 ≠ 0)
+    (d : Nat) (x : Int) (hcyc : iter (TMul q) d x = x) (ho : 1 ≤ oddCount (TMul q) d x) :
+    x % q ≠ 0
+```
+
+### 68. `thm_collatz_generalized_chiral_countermodel_atlas`
+
+```lean
+theorem thm_collatz_generalized_chiral_countermodel_atlas :
+    (iter (TShift 5) 3 1 = 1 ∧ iter (TShift 5) 2 5 = 5 ∧
+      iter (TShift 5) 5 19 = 19 ∧ iter (TShift 5) 5 23 = 23) ∧
+    (iter (TShift 7) 4 5 = 5 ∧ iter (TShift 7) 2 7 = 7) ∧
+    (iter (TShift (-1)) 1 1 = 1 ∧ iter (TShift (-1)) 3 5 = 5 ∧ iter (TShift (-1)) 11 17 = 17) ∧
+    (iter (TMul 5) 5 1 = 1 ∧ iter (TMul 5) 7 13 = 13 ∧ iter (TMul 5) 7 17 = 17) ∧
+    (iter (TMul 7) 3 1 = 1)
+```
+
+### 69. `thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf`
 
 ```lean
 theorem thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf (d : Nat) (x : Int)
@@ -428,41 +700,44 @@ theorem thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf (d : Nat) (x : Int)
     971 ≤ oddCount T d x ∧ 1539 ≤ d
 ```
 
-### 45. `thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina`
+### 70. `thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina`
 
 ```lean
-theorem thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 71 → ∃ k : Nat, iter T k n = 1)
+theorem thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina 
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 71 → ∃ k : Nat, iter T k n = 1)
     (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
     (h1 : x ≠ 1) (h2 : x ≠ 2) :
     72057431991 ≤ oddCount T d x ∧ 114208327604 ≤ d
 ```
 
-### 46. `thm_collatz_nontrivial_cycle_bound_of_verified_2pow40`
+### 71. `thm_collatz_nontrivial_cycle_bound_of_verified_2pow40`
 
 ```lean
-theorem thm_collatz_nontrivial_cycle_bound_of_verified_2pow40 (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 40 → ∃ k : Nat, iter T k n = 1)
+theorem thm_collatz_nontrivial_cycle_bound_of_verified_2pow40 
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 40 → ∃ k : Nat, iter T k n = 1)
     (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
     (h1 : x ≠ 1) (h2 : x ≠ 2) :
     10781274 ≤ oddCount T d x ∧ 17087915 ≤ d
 ```
 
-### 47. `thm_collatz_nontrivial_cycle_bound_of_verified_2pow60`
+### 72. `thm_collatz_nontrivial_cycle_bound_of_verified_2pow60`
 
 ```lean
-theorem thm_collatz_nontrivial_cycle_bound_of_verified_2pow60 (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 60 → ∃ k : Nat, iter T k n = 1)
+theorem thm_collatz_nontrivial_cycle_bound_of_verified_2pow60 
+    (hver : ∀ n : Int, 1 ≤ n → n ≤ 2 ^ 60 → ∃ k : Nat, iter T k n = 1)
     (d : Nat) (x : Int) (hd : 1 ≤ d) (hx : 0 < x) (hcyc : iter T d x = x)
     (h1 : x ≠ 1) (h2 : x ≠ 2) :
     397573379 ≤ oddCount T d x ∧ 630138897 ≤ d
 ```
 
-### 48. `thm_cf_window_71`
+### 73. `thm_cf_window_71`
 
 ```lean
 theorem thm_cf_window_71 (d o : Nat) (ho : o < 72057431991) (hsub : 3 ^ o < 2 ^ d) :
     10439860591 * o ≤ d * 6586818670
 ```
 
-### 49. `thm_cf_best_upper_approx`
+### 74. `thm_cf_best_upper_approx`
 
 ```lean
 theorem thm_cf_best_upper_approx (p q p' q' d o : Nat)

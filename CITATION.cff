@@ -10,7 +10,7 @@ authors:
     orcid: "https://orcid.org/0009-0006-8168-9648"
 repository-code: "https://github.com/0thernes/collatz-conjecture"
 license: Apache-2.0
-version: 0.1.0
+version: 0.2.0
 date-released: 2026-12-08
 abstract: >
   Zero-Mathlib Lean 4.35.0 formalization of structural facts about the Collatz (3x+1) map:

@@ -28,4 +28,4 @@ and the mega-atlas are only public archives/atlases; this repo holds the working
 `lean/` verified core · `mathlib-and-native/` quarantined Mathlib / native_decide work · `contfrac/` pass-2 continued-fraction notes and certificate generators · `compute/` numerical experiments, data, plots · `docs/` white-paper pointers, anomaly dossier (`COLLATZ-WTF-*`), compute report, red-team checklist, literature map · `redteam/` sanity-filter script.
 
 ## Commands
-`cd lean && lake build && lake env lean VerifyAxioms.lean` — builds and prints axioms for all 83 audited declarations.
+`cd lean && lake build && lake env lean VerifyAxioms.lean` — builds and prints axioms for all 125 audited declarations. `python -m pytest -q tests` runs the oracles and native parity tests; `python3 scripts/check_forbidden_tokens.py` rejects `sorry`/`admit`/`native_decide`/`axiom` in proof modules.

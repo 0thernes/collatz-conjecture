@@ -11,8 +11,6 @@ trivial cycle `1 → 2 → 1` (Bruckman test: no bound here may exclude it).
 -/
 
 namespace CollatzLean.NonVacuity
-
-
 /-- Witness 1: Collatz descent certificate (`d=2, r=1, q=1 => T²(5) = 4 < 5`). -/
 public theorem witness_descent_certificate :
     (3 : Int) ^ (oddCount T 2 1) < (2 : Int) ^ 2 ∧
@@ -102,11 +100,75 @@ public theorem witness_collatz_verified_hypothesis_B8 :
   · exact ⟨11, by decide⟩
   · exact ⟨3, by decide⟩
 
-/-- Mutation map: the shortcut `5x+1` map (for regression tests only). -/
+/-- Witness 23 (mutation regression, `a = 5`): the shortcut `5x+1` map has the positive cycle
+    `13 → 33 → 83 → 208 → 104 → 52 → 26 → 13` with only `3` odd steps, so the `971`-odd-step bound
+    genuinely depends on the multiplier `3`. -/
 public def T5 (x : Int) : Int := if x % 2 == 0 then x / 2 else (5 * x + 1) / 2
 
 public theorem witness_collatz_5x1_short_cycle :
     iter T5 7 13 = 13 ∧ oddCount T5 7 13 = 3 := by
   exact ⟨by decide, by decide⟩
+/-- Witness 24: Concrete 3:1 Chiral Base-3 Conservation Break on `1 ↔ 2` (`3n+1`: `3 = 3·1 + 2·0`),
+    `5 → 7 → 10 → 5` (`3n-1`: `8 = 1·2 + 2·3`), and the `17`-cycle (`3n-1`, `d=11, o=7`: `35 = 7 + 2·14`). -/
+public theorem witness_collatz_base3_chiral_conservation_break :
+    (orbitSumNat base3DigitSum T 2 1 = 3 * oddCount T 2 1 + 2 * orbitSumNat base3OddPrefixes T 2 1) ∧
+    (orbitSumNat base3DigitSum TMinus 3 5 = oddCount TMinus 3 5 + 2 * orbitSumNat base3OddPrefixes TMinus 3 5) ∧
+    (orbitSumNat base3DigitSum TMinus 11 17 = oddCount TMinus 11 17 + 2 * orbitSumNat base3OddPrefixes TMinus 11 17) := by
+  exact ⟨by decide, by decide, by decide⟩
+
+/-- Witness 25: Concrete Steiner 1-circuit witness at `o = 1, d = 2, x = 1`. -/
+public theorem witness_collatz_steiner_one_circuit_trivial :
+    iter T 0 1 % 2 ≠ 0 ∧ iter T 1 1 % 2 = 0 ∧ iter T 2 1 = 1 ∧
+    ((1 : Int) + 1) % ((2 : Int) ^ 1) = 0 ∧
+    (1 : Int) * ((2 : Int) ^ 2 - (3 : Int) ^ 1) = (3 : Int) ^ 1 - (2 : Int) ^ 1 := by
+  exact ⟨by decide, by decide, by decide, by decide, by decide⟩
+
+/-- Witness 26: Concrete Modular-Mirror isomorphism edge in `G_{+1}(6) ≅ G_{-1}(6)`:
+    `1 →_odd 2` in `G_{+1}(6)` mirrors via `mirrorMod 6` identically to `5 →_odd 4` in `G_{-1}(6)`. -/
+public theorem witness_collatz_modular_mirror_m6 :
+    QuotEdge 1 6 true 1 2 ∧
+    QuotEdge (-1) 6 true (mirrorMod 6 1) (mirrorMod 6 2) ∧
+    mirrorMod 6 1 = 5 ∧ mirrorMod 6 2 = 4 := by
+  refine ⟨⟨by decide, by decide, by decide, by decide, 1, by decide, by decide, by decide⟩,
+    ⟨by decide, by decide, by decide, by decide, -1, by decide, by decide, by decide⟩,
+    by decide, by decide⟩
+
+/-- Witness 27: Concrete 160-bit Dyadic Rational Bracket at convergent `(p₃, q₃) = (8, 5)`. -/
+public theorem witness_collatz_bracket_k3 :
+    HasLog23Bracket 8 5 1539688967723091140165198836112627378732175847741
+      1539688967723091140165198836112627378732175847750 := by
+  unfold HasLog23Bracket bracketScale; constructor <;> decide
+
+/-- Witness 28: Concrete Simons–de Weger 2-circuit `(1, 1, 1, 1)` at `x = 1`, verifying exact
+    2-circuit Diophantine equation, double divisibility locks, and symmetric half-period collapse. -/
+public theorem witness_collatz_two_circuit_trivial_doubled :
+    iter T (1 + 1 + 1 + 1) 1 = 1 ∧
+    parityWord T (1 + 1 + 1 + 1) 1 = twoCircuitWord 1 1 1 1 ∧
+    ((2 : Int) ^ 4 - (3 : Int) ^ 2) * 1 =
+      (3 : Int) ^ 1 * ((3 : Int) ^ 1 - (2 : Int) ^ 1) +
+      (2 : Int) ^ 2 * ((3 : Int) ^ 1 - (2 : Int) ^ 1) := by
+  exact ⟨by decide, by decide, by decide⟩
+
+/-- Witness 29: Concrete accelerated Syracuse valuation cocycle on the classic `x = 7` orbit:
+    `5` Syracuse odd steps (`7 → 11 → 17 → 13 → 5 → 1`) and `V₅(7) = 11` shortcut `T`-steps
+    (`16` standard `3n+1` steps), matching `iter T 11 7 = 1` and `oddCount T 11 7 = 5`. -/
+public theorem witness_collatz_syracuse_cocycle_7 :
+    syracuseIter 5 7 = 1 ∧
+    syracuseCocycle 5 7 = 11 ∧
+    iter T 11 7 = 1 ∧
+    oddCount T 11 7 = 5 := by
+  exact ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Witness 30: Concrete `3 ∣ c` 3-adic cycle collapse for `TShift 3` (`{3, 6} → {1, 2}`). -/
+public theorem witness_collatz_tshift_div3_collapse_c3 :
+    iter (TShift 3) 2 3 = 3 ∧ oddCount (TShift 3) 2 3 = 1 ∧
+    (3 : Int) % 3 = 0 ∧ iter (TShift 1) 2 1 = 1 := by
+  exact ⟨by decide, by decide, by decide, by decide⟩
+
+/-- Witness 31: Concrete nontrivial positive cycle `{13, 33, 83, 208, 104, 52, 26}` of `TMul 5`
+    (`5x + 1`), confirming `5 ∤ 13` per universal `q`-adic cycle exclusion. -/
+public theorem witness_collatz_qmul_5x1_13_cycle :
+    iter (TMul 5) 7 13 = 13 ∧ oddCount (TMul 5) 7 13 = 3 ∧ (13 : Int) % 5 ≠ 0 := by
+  exact ⟨by decide, by decide, by decide⟩
 
 end CollatzLean.NonVacuity
