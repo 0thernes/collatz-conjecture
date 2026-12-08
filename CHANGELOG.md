@@ -2,6 +2,15 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). History is also recorded in GitHub Issues.
 
+## [Unreleased] — 2026-12-08
+
+### Added
+- `tests/test_collatz_properties.py`: the Hypothesis affine-identity property test and the C1-BUG-01 `ruff` B023 guard on `dossier/experiments`, ported from the atlas when it dropped its Collatz tests. CI now installs `hypothesis` and `ruff`. Local run: 25 passed.
+- `dossier/site/`: verbatim archive of the atlas `scripts/build_site.py` at `d87bfa0` (Collatz Hydra / Chimera / Ouroboros dashboard generators), not wired into this repo's build.
+
+### Changed
+- The atlas side of the move is done: `0thernes/unsolved-mathematics` no longer holds Collatz Lean modules, experiments, native engines or tests, and keeps only a catalog entry pointing here.
+
 ## [0.2.0] — 2026-12-08
 
 ### Added (full Collatz working-code move from the atlas)
