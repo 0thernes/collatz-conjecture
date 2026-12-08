@@ -1,0 +1,29 @@
+import CollatzVariants
+open CollatzVariants
+#print axioms C3_period_neg1
+#print axioms C3_period_neg5
+#print axioms C3_period_neg17
+#print axioms C3_orbit_neg17
+#print axioms C3_neg_cycles_disjoint
+#print axioms C3_iterate_neg
+#print axioms C3m_period_17
+#print axioms C5_period_1
+#print axioms C5_period_13
+#print axioms C5_period_17
+#print axioms C5_cycles_disjoint
+#print axioms terras
+#print axioms terras_bijective
+#print axioms T2_intCast
+#print axioms T2_fixed_iff
+#print axioms pdvd_iff_sameParity
+#print axioms parSeq_injective
+#print axioms fractran_is_genCollatz
+#print axioms halts_iff
+#print axioms conway_transfer
+#print axioms primegame_707
+#print axioms primegame_first_pow2
+#print axioms parSeq_surjective
+#print axioms parSeq_bijective
+#print axioms C3_all_enter_known_cycles
+#print axioms collatz_le_100
+#print axioms C5_seven_escapes

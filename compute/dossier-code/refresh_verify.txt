@@ -1,0 +1,21 @@
+coalescence of 449-block:
+  after T^6: 267 distinct
+  after T^12: 165 distinct
+  after T^18: 116 distinct
+  after T^24: 86 distinct
+  after T^30: 66 distinct
+  after T^36: 47 distinct
+  after T^42: 33 distinct
+  after T^48: 22 distinct
+  after T^54: 19 distinct
+253 == 41+4*53: True
+401/253 == (4*84+65)/(4*53+41): (401, 253)
+971 == 306+665: True
+1539 == 485+1054: True
+12276 == 306+18*665: True
+19457/12276 == (18*1054+485)/(18*665+306): (19457, 12276)
+2^k-1 survives for all k=1..24: True
+dead levels double: True [(3, 1, 2), (6, 4, 8), (9, 19, 38), (11, 64, 128), (14, 367, 734), (17, 2114, 4228), (19, 7495, 14990), (22, 46611, 93222)]
+s(1..24): [1, 1, 2, 3, 4, 8, 13, 19, 38, 64, 128, 226, 367, 734, 1295, 2114, 4228, 7495, 14990, 27328, 46611, 93222, 168807, 286581]
+5x+1 cycle from 13: [13, 33, 83, 208, 104, 52, 26, 13] T-len 7 odd 3 5^3<2^7 True
+36-bit n counted: 34359738368 holes in 60..400: 53 claimed prefix ok: True

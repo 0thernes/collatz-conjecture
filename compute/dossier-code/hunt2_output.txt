@@ -1,0 +1,19 @@
+== F1 Conway PRIMEGAME (FRACTRAN), start 2: steps at which a power of 2 appears
+(steps, exponent k with n=2^k): [(19, 2), (69, 3), (280, 5), (707, 7), (2363, 11), (3876, 13), (8068, 17), (11319, 19), (19201, 23), (36866, 29)]
+== F2 parity-vector = 2-adic digits (Terras/Bernstein-Lagarias conjugacy Q)
+-1      parity vector: 111111111111111111111111 
+        2-adic digits : 111111111111111111111111   match: True
+1/3     parity vector: 110101010101010101010101 
+        2-adic digits : 110101010101010101010101   match: True
+27      parity vector: 110111110101101110111101 
+        2-adic digits : 110110000000000000000000   match: False
+151/47  parity vector: 101100110110011011001101 
+        2-adic digits : 100110000010001100100111   match: False
+bijection check: for k=16 all 2^16 residues give distinct parity vectors: True
+== F3 5x+1 witnesses (BB 'cryptid' target: does 7 reach 1 under 5n+1?)
+after 100000 steps bits: 10295 ; log2 growth/step=0.1029 ; heuristic E[log2 mult]/step = (log2(5)-2)/2 per odd..
+== F4 3n+1 average: Lagarias/Kontorovich random-model prediction vs data
+mean steps n<2e5: 114.69 ; mean/ln(n_avg)~ ; prediction 6.95*ln n for n=1e5 -> 80.0
+== F5 Collatz 'delay' ratio: records of steps vs 2^k near-misses; 2^k-1 behaviours
+== F6 Which n have no odd predecessor?  n has odd pred iff n=4 mod 6
+True

@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "Collatz Conjecture (3x+1): kernel-checked Lean 4 partial results"
+message: "If you use this repository, please cite it as below. The Collatz Conjecture remains open."
+type: software
+authors:
+  - family-names: "Donahue"
+    given-names: "Alexander S."
+    alias: "0thernes"
+    email: "0_0@0thernes.art"
+    orcid: "https://orcid.org/0009-0006-8168-9648"
+repository-code: "https://github.com/0thernes/collatz-conjecture"
+license: Apache-2.0
+version: 0.1.0
+date-released: 2026-12-08
+abstract: >
+  Zero-Mathlib Lean 4.35.0 formalization of structural facts about the Collatz (3x+1) map:
+  cycle equation, Terras parity bijection, exclusion of cycles with few odd steps, an Eliahou-style
+  lower bound on odd steps of nontrivial cycles, and a continued-fraction route to conditional
+  bounds. The conjecture itself is open and is not claimed solved.
+keywords: [collatz, collatz-conjecture, 3x-plus-1, lean4, formal-verification, number-theory, unsolved-problems]

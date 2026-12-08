@@ -1,0 +1,24 @@
+name = "CollatzLean"
+version = "0.1.0"
+defaultTargets = ["CollatzLean", "Solution", "NonVacuity", "Adversarial"]
+
+[leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "CollatzLean"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "NonVacuity"
+
+[[lean_lib]]
+name = "Adversarial"
+
+[[lean_lib]]
+name = "VerifyAxioms"

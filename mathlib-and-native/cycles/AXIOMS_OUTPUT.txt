@@ -1,0 +1,40 @@
+'Collatz.collatzConj_iff_TConj' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.TConj_iff_descent' depends on axioms: [propext, Quot.sound]
+'Collatz.collatzConj_iff_descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.exists_min_counterexample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.minCounterexample_never_descends' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.descends_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.minCounterexample_mod_survivor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.survivors_4' depends on axioms: [propext]
+'Collatz.verified_2_10' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.verified_2_17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.cycle_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.cycle_trivial_of_check' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.checkK_of_checkB' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.trivial_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.five_cycle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.survivors_count_kernel' depends on axioms: [propext]
+'Collatz.minCounterexample_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.minCounterexample_mod16' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.no_nontrivial_cycle_970' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Collatz.verified_2_24' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified_2_24._native.native_decide.ax_1_1]
+'Collatz.survivors_count_native' depends on axioms: [propext,
+ survivors_count_native._native.native_decide.ax_1_1,
+ survivors_count_native._native.native_decide.ax_1_2,
+ survivors_count_native._native.native_decide.ax_1_3]
+'Collatz.minCounterexample_native' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ verified_2_24._native.native_decide.ax_1_1]
+'Collatz.no_nontrivial_cycle_12275' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ allK_2_24._native.native_decide.ax_1_1,
+ verified_2_24._native.native_decide.ax_1_1]
+'Collatz.no_nontrivial_cycle_barina' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound,
+ allK_2_71._native.native_decide.ax_1_1]

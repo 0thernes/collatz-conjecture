@@ -1,0 +1,98 @@
+module
+
+-- SPDX-License-Identifier: MIT
+import Solution
+import NonVacuity
+import Adversarial
+import CollatzLean.CollatzContFracTests
+
+/-!
+# VerifyAxioms — `#print axioms` audit
+
+Every declaration must depend on a subset of `{propext, Classical.choice, Quot.sound}`.
+Run: `lake env lean VerifyAxioms.lean`. Output is mirrored in `AXIOMS_OUTPUT.txt`.
+-/
+
+#print axioms CollatzLean.Challenge.thm_collatz_cylinder_affine_law
+#print axioms CollatzLean.Challenge.thm_collatz_exact_intercept_law
+#print axioms CollatzLean.Challenge.thm_terras_parity_word_bijection
+#print axioms CollatzLean.Challenge.thm_collatz_descent_certificate_sound
+#print axioms CollatzLean.Challenge.thm_collatz_no_finite_subcritical_cover
+#print axioms CollatzLean.Challenge.thm_collatz_spine_ladder_identity
+#print axioms CollatzLean.Challenge.thm_collatz_positivity_localization
+#print axioms CollatzLean.Challenge.thm_collatz_epsilon_invariance_barrier
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_equation
+#print axioms CollatzLean.Challenge.thm_collatz_parity_word_append
+#print axioms CollatzLean.Challenge.thm_collatz_negative_cycles
+#print axioms CollatzLean.Challenge.thm_collatz_zero_fixed_point
+#print axioms CollatzLean.Challenge.thm_collatz_intercept_nonneg
+#print axioms CollatzLean.Challenge.thm_collatz_parity_word_length
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_has_odd_step
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_intercept_pos
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_subcritical
+#print axioms CollatzLean.Challenge.thm_collatz_no_positive_cycle_d1
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_one_odd
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_two_odd
+#print axioms CollatzLean.Challenge.thm_collatz_2adic_isometry
+#print axioms CollatzLean.Challenge.thm_collatz_periodic_spine_congruence
+#print axioms CollatzLean.Challenge.thm_collatz_odd_unit_lock_valuation_isometry
+#print axioms CollatzLean.Challenge.thm_collatz_fine_wilf_spine_ceiling
+#print axioms CollatzLean.Challenge.thm_collatz_trivial_cycle_orbit
+#print axioms CollatzLean.Challenge.thm_collatz_no_nontrivial_positive_cycle_le_7
+#print axioms CollatzLean.Challenge.thm_collatz_no_positive_cycle_odd_le_7
+#print axioms CollatzLean.Challenge.thm_collatz_catalytic_reversible_cylinder
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_three_odd
+#print axioms CollatzLean.Challenge.thm_collatz_intercept_upper_bound
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_amplitude_ceiling
+#print axioms CollatzLean.Challenge.thm_collatz_sign_conjugacy
+#print axioms CollatzLean.Challenge.thm_collatz_mod3_chiral_asymmetry
+#print axioms CollatzLean.Challenge.thm_collatz_intercept_not_div3
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_no_div3
+#print axioms CollatzLean.Challenge.thm_collatz_positive_cycle_four_odd
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_product_identity
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_ratio_sandwich
+#print axioms CollatzLean.Challenge.thm_collatz_descent_verified_le_2pow18
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_elements_gt_2pow18
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_odd_steps_ge_971
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_elements_gt_of_verified
+#print axioms CollatzLean.Challenge.thm_collatz_cycle_sandwich_of_verified
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_odd_steps_ge_971_cf
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_odd_steps_ge_of_barina
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_bound_of_verified_2pow40
+#print axioms CollatzLean.Challenge.thm_collatz_nontrivial_cycle_bound_of_verified_2pow60
+#print axioms CollatzLean.Challenge.thm_cf_window_71
+#print axioms CollatzLean.Challenge.thm_cf_best_upper_approx
+#print axioms CollatzLean.NonVacuity.witness_descent_certificate
+#print axioms CollatzLean.NonVacuity.witness_positivity_localization
+#print axioms CollatzLean.NonVacuity.witness_subcritical_positive_cycle
+#print axioms CollatzLean.NonVacuity.witness_collatz_two_odd_trivial_cycle
+#print axioms CollatzLean.NonVacuity.witness_odd_unit_lock_fine_wilf
+#print axioms CollatzLean.NonVacuity.witness_catalytic_cylinder
+#print axioms CollatzLean.NonVacuity.witness_collatz_three_odd_trivial_cycle
+#print axioms CollatzLean.NonVacuity.witness_collatz_intercept_bound_sharp
+#print axioms CollatzLean.NonVacuity.witness_collatz_mod3_chiral_asymmetry
+#print axioms CollatzLean.NonVacuity.witness_collatz_four_odd_trivial_cycle
+#print axioms CollatzLean.NonVacuity.witness_collatz_product_identity_trivial
+#print axioms CollatzLean.NonVacuity.witness_collatz_verified_hypothesis_B8
+#print axioms CollatzLean.NonVacuity.witness_collatz_5x1_short_cycle
+#print axioms CollatzLean.Adversarial.adv_collatz_no_universal_descent_d1
+#print axioms CollatzLean.Adversarial.adv_collatz_positivity_required_for_no_nontrivial_cycles
+#print axioms CollatzLean.Adversarial.adv_collatz_positivity_converse_false
+#print axioms CollatzLean.Adversarial.adv_collatz_no_d1_positive_fixed_point
+#print axioms CollatzLean.Adversarial.adv_collatz_no_nontrivial_low_odd_cycle
+#print axioms CollatzLean.Adversarial.adv_collatz_no_odd_period_le_7
+#print axioms CollatzLean.Adversarial.adv_collatz_distinct_spines_bounded_v2
+#print axioms CollatzLean.Adversarial.adv_collatz_no_nontrivial_three_odd_cycle
+#print axioms CollatzLean.Adversarial.adv_collatz_intercept_bound_strict_false
+#print axioms CollatzLean.Adversarial.adv_collatz_no_mult3_nonzero_cycle
+#print axioms CollatzLean.Adversarial.adv_collatz_no_nontrivial_four_odd_cycle
+#print axioms CollatzLean.Adversarial.adv_collatz_cycle_bound_needs_nontrivial
+#print axioms CollatzLean.Adversarial.adv_collatz_odd_step_bound_needs_positivity
+#print axioms CollatzLean.Adversarial.adv_collatz_odd_step_bound_fails_3nminus1
+#print axioms CollatzLean.ContFracTests.adv_cf_971_sharp_at_2pow18
+#print axioms CollatzLean.ContFracTests.adv_cf_trivial_cycle_L1
+#print axioms CollatzLean.ContFracTests.adv_cf_trivial_cycle_sandwich
+#print axioms CollatzLean.ContFracTests.adv_cf_tampered_mantissa
+#print axioms CollatzLean.ContFracTests.adv_cf_swapped_pair
+#print axioms CollatzLean.ContFracTests.nv_cf_best_upper_tight
+#print axioms CollatzLean.ContFracTests.nv_cf_window_665

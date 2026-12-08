@@ -1,0 +1,4 @@
+NB=36 N=68719476736 time=716.0s
+longest equal total-T-steps run (within chunks): len=449 start=23545148970 value=147
+longest equal standard-steps run: len=449 start=23545148970 value=218
+longest equal sigma run: len=1 start=1 sigma=0

@@ -1,0 +1,11 @@
+start 24455681 len 96 distinct step counts inside run: [229] | two before: [229, 154] | two after: [291, 229] | T-steps first/last: 150 150
+start 136696632 len 120 distinct step counts inside run: [247] | two before: [291, 291] | two after: [102, 102] | T-steps first/last: 162 162
+start 23545148970 len 449 distinct step counts inside run: [218] | two before: [218, 244] | two after: [275, 218] | T-steps first/last: 147 147
+brute force == DP for k<=18: True
+rule holds for 599 of 599 k; density of non-jump k = 0.36894824707846413 vs 1-log_3(2) = 0.3690702464285426
+o=147 d=233 overshoot=0.010512
+o=253 d=401 overshoot=0.004487
+o=306 d=485 overshoot=0.001475
+o=971 d=1539 overshoot=0.001412
+o=2966 d=4701 overshoot=0.001223
+971=306+665: True ; 1539=485+1054: True
