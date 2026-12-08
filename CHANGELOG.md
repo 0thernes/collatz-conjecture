@@ -17,3 +17,6 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). History is also 
 
 ### Non-claim
 The Collatz Conjecture remains OPEN. No nontrivial cycle is excluded in general, and divergence is not addressed.
+
+### Addendum (2026-12-08)
+- `lake env leanchecker-paranoid --fresh Solution` was run on the authoring box and exited with code 0 (no output). `lake check --paranoid` / `lake comparator` remain not run (no bwrap).

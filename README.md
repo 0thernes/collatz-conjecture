@@ -53,7 +53,7 @@ cd lean
 lake build                          # ~2-3 min, zero Mathlib, no downloads
 lake env lean VerifyAxioms.lean     # prints #print axioms for all 83 declarations
 ```
-Optional stricter replays: `lake env leanchecker-paranoid --fresh Solution`; `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` (need `bwrap`).
+`leanchecker-paranoid --fresh Solution` exited 0 on the authoring box (2026-12-08). Other stricter replays: `lake env leanchecker-paranoid --fresh Solution`; `lake check --paranoid` and `lake comparator --config comparator.json --paranoid` (need `bwrap`).
 
 ## Layout and trust labels
 | Path | What | Trust |
